@@ -1,9 +1,6 @@
+import { router } from "../router";
+import { RouterProvider } from "react-router";
 
 export default function App() {
-
-    return (
-        <div className="p-4">
-            <p>Hola mundo</p>
-        </div>
-    );
+    return <RouterProvider router={router} />
 }
