@@ -1,3 +1,4 @@
+import { Button } from "./components/ui/button";
 
 
 export default function App(){
@@ -24,6 +25,10 @@ export default function App(){
                     </p>
                 ))
             }
+
+            <Button>
+                Click Me
+            </Button>
         </div>
     )
 }
