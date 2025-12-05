@@ -1,10 +1,16 @@
 import { Button } from "@/modules/core/components/button"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/modules/core/components/dialog"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/modules/core/components/dialog"
+import { Input } from "@/modules/core/components/input"
+import { Label } from "@/modules/core/components/label"
+import { useUser } from "../hooks/use-user"
 
 export const CreateUserDialog = () => {
+
+    const { handleCreate } = useUser();
+
     return (
         <Dialog>
-            <DialogTrigger>
+            <DialogTrigger asChild>
                 <Button>
                     + Nuevo usuario
                 </Button>
@@ -12,8 +18,57 @@ export const CreateUserDialog = () => {
             <DialogContent>
                 <DialogHeader>
                     <DialogTitle>Registro de nuevo usuario</DialogTitle>
-                    
                 </DialogHeader>
+
+                <form onSubmit={handleCreate} className="grid grid-cols-2 gap-4">
+                    <div>
+                        <Label className="mb-2">Nombre</Label>
+                        <Input
+                            type="text"
+                            name="name"
+                            placeholder="Nombre del usuario"
+                        />
+                    </div>
+
+                    <div>
+                        <Label className="mb-2">Apellidos</Label>
+                        <Input
+                            type="text"
+                            name="lastname"
+                            placeholder="Apellidos del usuario"
+                        />
+                    </div>
+
+                    <div>
+                        <Label className="mb-2">Correo electronico</Label>
+                        <Input
+                            type="text"
+                            name="email"
+                            placeholder="Ej: example@mail.com"
+                        />
+                    </div>
+
+                    <div>
+                        <Label className="mb-2">Contraseña</Label>
+                        <Input
+                            type="password"
+                            name="password"
+                            placeholder="********"
+                        />
+                    </div>
+
+                    <div className="col-span-2 flex gap-4 justify-end w-full">
+                        <DialogClose>
+                            <Button variant={"ghost"} type="button">
+                                Cancelar
+                            </Button>
+                        </DialogClose>
+
+                        <Button type="submit">
+                            Crear usuario
+                        </Button>
+                    </div>
+                </form>
             </DialogContent>
         </Dialog>
     )

@@ -7,28 +7,30 @@ import { useUsers } from "../hooks/use-users"
 import { Spinner } from "@/modules/core/components/spinner"
 import { useUser } from "../hooks/use-user"
 import { Button } from "@/modules/core/components/button"
-import { Delete01Icon } from "hugeicons-react"
+import { Alert01Icon, Delete01Icon } from "hugeicons-react"
+import { EdirUserDialog } from "./edit-user-dialog"
 
 export const UsersTable = () => {
 
-    const { users, isPending, error } = useUsers();
     const { isRemoving, handleRemove } = useUser();
+    const { users, isPending, error, errorMessage } = useUsers();
 
-    if( error ){
+    if (error) {
         return (
             <section>
-                <div className="container flex items-center justify-center gap-2 text-red-600">
-                    <span>Error al cargar los usuarios</span>
+                <div className="container flex items-center justify-center gap-2">
+                    <Alert01Icon />
+                    <span>{errorMessage}</span>
                 </div>
             </section>
         )
     }
 
-    if( isPending ){
+    if (isPending) {
         return (
             <section>
                 <div className="container flex items-center justify-center gap-2">
-                    <Spinner/> <span>Cargando...</span>
+                    <Spinner /> <span>Cargando...</span>
                 </div>
             </section>
         )
@@ -54,36 +56,46 @@ export const UsersTable = () => {
                         </TableRow>
                     </TableHeader>
 
-                    <TableBody>
-                        {
-                            users.map((user) => (
-                                <TableRow key={user.id}>
-                                    <TableCell>{ user.name }</TableCell>
-                                    <TableCell>{ user.lastname }</TableCell>
-                                    <TableCell>{ user.email }</TableCell>
-                                    <TableCell>{ user.role.name }</TableCell>
-                                    <TableCell>
-                                        { new Date(user.createdAt).toLocaleDateString() }
-                                    </TableCell>
-                                    <TableCell>
-                                        <Button 
-                                            variant={"destructive"} 
-                                            disabled={isRemoving}
-                                            onClick={() => handleRemove(user.id)}    
-                                        >
-                                            {
-                                                isRemoving && <Spinner/>
-                                            }
-                                            <Delete01Icon/>
-                                        </Button>
-                                    </TableCell>
-                                </TableRow>
+                    {
+                        users.length === 0 ? (
+                            <p className="text-center py-4 text-xl mx-auto w-full">
+                                No se encontro usuarios
+                            </p>
+                        )
+                            : users.map((user) => (
+                                <TableBody>
+                                    <TableRow key={user.id}>
+                                        <TableCell>{user.name}</TableCell>
+                                        <TableCell>{user.lastname}</TableCell>
+                                        <TableCell>{user.email}</TableCell>
+                                        <TableCell>{user.role.name}</TableCell>
+                                        <TableCell>
+                                            {new Date(user.createdAt).toLocaleDateString()}
+                                        </TableCell>
+                                        <TableCell>
+                                            {/* PASAR POR PROPS EL USUARIO */}
+                                            <EdirUserDialog/>
+                                            <Button
+                                                size={"icon-lg"}
+                                                variant='ghost'
+                                                disabled={isRemoving}
+                                                onClick={() => handleRemove(user.id)}
+                                            >
+                                                {
+                                                    isRemoving && <Spinner />
+                                                }
+                                                <Delete01Icon className="text-red-500 size-6" />
+                                            </Button>
+                                        </TableCell>
+                                    </TableRow>
+                                </TableBody>
                             ))
-                        }
-                    </TableBody>
+                    }
                 </Table>
 
-                <PaginationButtons lastPage={5} />
+                {
+                    users.length !== 0 && <PaginationButtons lastPage={5} />
+                }
             </div>
         </section>
     )

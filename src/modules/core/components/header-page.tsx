@@ -12,13 +12,13 @@ export const HeaderPage = (props: Props) => {
 
     return (
         <>
-            <head>
+            {/* <head>
                 <title>{ title }</title>
                 <meta 
                     name="description" 
                     content={ description }
                 />
-            </head>
+            </head> */}
             <header className="pt-8">
                 <div className="container">
                     <h1>{ title }</h1>
