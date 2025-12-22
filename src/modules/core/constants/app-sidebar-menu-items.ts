@@ -18,7 +18,7 @@ export const APP_SIDEBAR_MENU_ITEMS = [
     },
     {
         title: 'Solicitudes',
-        path: '/admin/appointments-requests',
+        path: '/admin/appointment-requests',
         icon: DocumentAttachmentIcon
     },
     {
